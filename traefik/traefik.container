@@ -1,0 +1,30 @@
+[Unit]
+Description=Traefik reverse proxy
+After=network-online.target zfs-ready.target
+Wants=network-online.target zfs-ready.target
+
+[Container]
+Image=docker.io/library/traefik:latest
+ContainerName=traefik
+
+Network=nas.network
+
+PublishPort=80:80
+PublishPort=443:443
+
+Volume=/var/lib/containers/services/traefik/config/traefik.yml:/etc/traefik/traefik.yml:ro,U,Z
+Volume=/var/lib/containers/services/traefik/config/dynamic:/etc/traefik/dynamic:ro,U,Z
+
+Secret=traefik-cert-fullchain,target=/certs/fullchain.pem,mode=0400
+Secret=traefik-cert-privkey,target=/certs/privkey.pem,mode=0400
+
+[Service]
+Restart=always
+RestartSec=10s
+StartLimitIntervalSec=5min
+StartLimitBurst=10
+
+ExecStartPre=/usr/bin/mkdir -p /var/lib/containers/services/traefik/config/dynamic
+
+[Install]
+WantedBy=default.target

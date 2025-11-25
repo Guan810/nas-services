@@ -1,0 +1,7 @@
+[Network]
+# Other options
+DNS=10.100.0.1
+Driver=bridge
+Gateway=10.100.0.1
+Label=group=nas
+Subnet=10.100.0.0/16

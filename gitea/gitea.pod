@@ -1,0 +1,13 @@
+[Unit]
+Description=Pod for Gitea
+After=network-online.target zfs-ready.target
+Wants=network-online.target zfs-ready.target
+
+[Pod]
+PodName=gitea
+Network=nas.network
+
+PublishPort=2222:2222
+
+[Install]
+WantedBy=default.target

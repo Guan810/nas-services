@@ -1,0 +1,26 @@
+[Unit]
+Description=PostgreSQL database for Gitea
+After=network-online.target zfs-ready.target
+Wants=network-online.target zfs-ready.target
+
+[Container]
+Image=docker.io/library/postgres:17-alpine
+Pod=gitea.pod
+ContainerName=gitea-db
+User=root
+
+Secret=gitea-db-password,target=/run/secrets/postgres-password
+Environment=POSTGRES_PASSWORD_FILE=/run/secrets/postgres-password
+Environment=POSTGRES_USER=gitea
+Environment=POSTGRES_DB=gitea
+
+Volume=/var/lib/containers/services/gitea/db:/var/lib/postgresql/data:U
+
+[Service]
+Restart=always
+RestartSec=10s
+StartLimitIntervalSec=5min
+StartLimitBurst=10
+
+[Install]
+WantedBy=default.target
