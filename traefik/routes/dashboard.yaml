@@ -1,12 +1,12 @@
 http:
-    routers:
-        dashboard:
-            rule: "Host(`traefik.guan810.uno`)"
-            entryPoints:
-                - web
-                - websecure
-            service: api@internal
-            tls: true
+  routers:
+    dashboard:
+      rule: "Host(`traefik.guan810.uno`)"
+      entryPoints:
+        - web
+        - websecure
+      service: api@internal
+      tls: true
 
-    services:
-        api@internal: {}
+  services:
+    api@internal: {}
