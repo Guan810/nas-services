@@ -1,3 +1,0 @@
-[Unit]
-Description=ZFS datasets ensured and mounted (GitOps readiness coordination target)
-StopWhenUnneeded=no

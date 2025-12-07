@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/default/gitea-repo"
+description = "Gitea Git repositories"
+enabled = true
+
+[zfs]
+quota = "10G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/services/gitea/repos"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/gitea/repos"
+container_path = "/data/git"
+uid = 1000
+gid = 1000
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7

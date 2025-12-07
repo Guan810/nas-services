@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/configs/traefik-config"
+description = "Traefik reverse proxy configuration"
+enabled = true
+
+[zfs]
+quota = "1G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/services/traefik/config"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/traefik/config"
+container_path = "/etc/traefik"
+uid = 1000
+gid = 1000
+mode = "0700"
+
+[snapshot]
+policy = "daily"
+keep = 7

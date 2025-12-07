@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/configs/gitea-config"
+description = "Gitea configuration and data"
+enabled = true
+
+[zfs]
+quota = "1G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/services/gitea/config"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/gitea/config"
+container_path = "/data"
+uid = 1000
+gid = 1000
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7

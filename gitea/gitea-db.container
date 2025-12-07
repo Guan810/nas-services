@@ -1,7 +1,9 @@
 [Unit]
 Description=PostgreSQL database for Gitea
-After=network-online.target zfs-ready.target
-Wants=network-online.target zfs-ready.target
+After=network-online.target
+Wants=network-online.target
+
+RequiresMountsFor=/var/lib/containers/services/gitea/db
 
 [Container]
 Image=docker.io/library/postgres:17-alpine
@@ -15,6 +17,8 @@ Environment=POSTGRES_USER=gitea
 Environment=POSTGRES_DB=gitea
 
 Volume=/var/lib/containers/services/gitea/db:/var/lib/postgresql/data:U
+
+# SecurityLabelDisable=true
 
 [Service]
 Restart=always

@@ -1,0 +1,25 @@
+[meta]
+dataset = "data_pool/containers/databases/gitea-db"
+description = "PostgreSQL database for Gitea"
+enabled = true
+
+[zfs]
+quota = "10G"
+recordsize = "16k"
+compression = "lz4"
+primarycache = "metadata"
+logbias = "throughput"
+atime = "off"
+mountpoint = "/var/lib/containers/services/gitea/db"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/gitea/db"
+container_path = "/var/lib/postgresql/data"
+uid = 999
+gid = 999
+mode = "0700"
+
+[snapshot]
+policy = "daily"
+keep = 7

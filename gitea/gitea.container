@@ -1,14 +1,16 @@
 [Unit]
 Description=Gitea Git service
-After=network-online.target zfs-ready.target gitea-db.service
-Wants=network-online.target zfs-ready.target
-Requires=gitea-db.service
+After=network-online.target gitea-db.service
+Wants=network-online.target
+
+RequiresMountsFor=/var/lib/containers/services/gitea/config
+RequiresMountsFor=/var/lib/containers/services/gitea/repos
+RequiresMountsFor=/var/lib/containers/services/gitea/lfs
 
 [Container]
 Image=docker.io/gitea/gitea:latest
 Pod=gitea.pod
 ContainerName=gitea
-User=root
 
 Secret=gitea-db-password,type=env,target=GITEA__database__PASSWD
 

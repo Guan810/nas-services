@@ -1,0 +1,25 @@
+[meta]
+dataset = "scratch_pool/containers/cache/gitea-runner"
+description = "Gitea Actions Runner cache"
+enabled = true
+
+[zfs]
+quota = "10G"
+recordsize = "16k"
+compression = "lz4"
+primarycache = "metadata"
+logbias = "throughput"
+atime = "off"
+mountpoint = "/var/lib/containers/services/gitea/runner"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/gitea/runner"
+container_path = "/data"
+uid = 1000
+gid = 1000
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7

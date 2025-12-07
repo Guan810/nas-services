@@ -1,7 +1,7 @@
 [Unit]
 Description=Pod for Gitea
-After=network-online.target zfs-ready.target
-Wants=network-online.target zfs-ready.target
+After=network-online.target
+Wants=network-online.target
 
 [Pod]
 PodName=gitea

@@ -1,0 +1,23 @@
+[meta]
+dataset = "data_pool/containers/default/gitea-lfs"
+description = "Gitea LFS storage"
+enabled = true
+
+[zfs]
+quota = "100G"
+recordsize = "1M"
+compression = "zstd-3"
+atime = "off"
+mountpoint = "/var/lib/containers/services/gitea/lfs"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/gitea/lfs"
+container_path = "/data/lfs"
+uid = 1000
+gid = 1000
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7
