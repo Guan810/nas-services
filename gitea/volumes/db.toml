@@ -5,7 +5,7 @@ enabled = true
 
 [zfs]
 quota = "10G"
-recordsize = "16k"
+recordsize = "16K"
 compression = "lz4"
 primarycache = "metadata"
 logbias = "throughput"
@@ -16,8 +16,8 @@ canmount = "noauto"
 [mount]
 host_path = "/var/lib/containers/services/gitea/db"
 container_path = "/var/lib/postgresql/data"
-uid = 999
-gid = 999
+uid = 70
+gid = 70
 mode = "0700"
 
 [snapshot]
