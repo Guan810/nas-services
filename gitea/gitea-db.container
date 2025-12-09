@@ -9,7 +9,6 @@ RequiresMountsFor=/var/lib/containers/services/gitea/db
 Image=docker.io/library/postgres:17-alpine
 Pod=gitea.pod
 ContainerName=gitea-db
-User=root
 
 Secret=gitea-db-password,target=/run/secrets/postgres-password
 Environment=POSTGRES_PASSWORD_FILE=/run/secrets/postgres-password
