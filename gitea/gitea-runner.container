@@ -2,8 +2,9 @@
 Requires=nas-volumes@gitea.service
 After=nas-volumes@gitea.service
 Description=Gitea Actions Runner
-After=network-online.target gitea.service
+After=network-online.target gitea.service podman.socket
 Wants=network-online.target
+Requires=podman.socket
 
 RequiresMountsFor=/var/lib/containers/services/gitea/runner
 
@@ -22,8 +23,14 @@ Environment=GITEA_RUNNER_LABELS=ubuntu-latest:docker://node:16-bullseye,ubuntu-2
 
 # Persistent volume
 Volume=/var/lib/containers/services/gitea/runner:/data:Z
-# Docker socket for dind (using podman socket)
-Volume=/run/podman/podman.sock:/var/run/docker.sock:Z
+
+# Podman socket for running containers
+# Note: This requires the container to run with additional privileges
+Volume=/run/podman/podman.sock:/var/run/docker.sock
+
+# Required for DinD (Docker-in-Docker / Podman-in-Podman)
+AddDevice=/dev/fuse
+SecurityLabelDisable=true
 
 [Service]
 Restart=always
