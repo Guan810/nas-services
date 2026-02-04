@@ -19,7 +19,7 @@ version: 2.0.0
 
 ### 2. TLS约束
 - **所有路由必须启用TLS（HTTPS）**
-- 必须配置 `tls.certResolver: letsencrypt`
+- 必须配置 `tls: true`
 - 必须使用 `websecure` entryPoint
 
 ### 3. ZFS数据集约束
@@ -54,6 +54,9 @@ version: 2.0.0
 [Unit]
 Description=My Service
 After=network-online.target
+# 如果使用ZFS卷，必须添加以下依赖
+Wants=nas-volumes@<service>.service
+After=nas-volumes@<service>.service
 
 [Container]
 Image=myimage:latest
@@ -70,6 +73,7 @@ WantedBy=default.target
 **关键要求**:
 - `Network=nas.network` - 必须使用nas网络
 - `Volume=<path>:Z` - Z标志用于SELinux
+- **如果配置了ZFS卷** - 必须添加 `Wants=nas-volumes@<service>.service` 和 `After=nas-volumes@<service>.service`
 - 不要暴露HTTP/HTTPS端口
 
 ### 2. ZFS卷配置（可选但推荐）
@@ -124,20 +128,21 @@ http:
 
 ## 配置流程
 
-### 步骤1: 创建服务目录
+### GitOps流程（推荐）
+
+**步骤1-4: 创建配置文件**
 
 ```bash
 cd /opt/nas/infra
 mkdir -p <service>/{routes,volumes}
-```
 
-### 步骤2: 创建Quadlet容器定义
-
-```bash
+# 创建Quadlet容器定义
 cat > <service>/<service>.container << 'EOF'
 [Unit]
 Description=My Service
 After=network-online.target
+Wants=nas-volumes@<service>.service
+After=nas-volumes@<service>.service
 
 [Container]
 Image=myimage:latest
@@ -150,17 +155,45 @@ Restart=always
 [Install]
 WantedBy=default.target
 EOF
+
+# 创建ZFS卷配置（参考 volumes.md）
+# 创建路由配置（参考 routes.md）
 ```
 
-### 步骤3: 创建ZFS卷配置（如需要）
+**步骤5: 提交到Git**
 
-参考 [volumes.md](../docs/volumes.md) 创建 `<service>/volumes/*.toml`
+```bash
+git add <service>/
+git commit -m "添加<service>服务"
+git push origin main
+```
 
-### 步骤4: 创建路由配置（如需要）
+**步骤6: 监控部署**
 
-参考 [routes.md](../docs/routes.md) 创建 `<service>/routes/*.yaml`
+GitOps会自动部署，查看部署状态：
+- 在Gitea界面查看Actions运行日志
+- 或通过命令查看: `systemctl status <service>`
 
-### 步骤5: 测试部署
+**步骤7: 验证部署**
+
+```bash
+# 检查服务状态
+systemctl status <service>
+
+# 检查ZFS卷
+zfs list | grep <service>
+
+# 检查路由（如果配置了）
+curl -I https://<service>.guan810.uno
+```
+
+### 手动部署流程（调试用）
+
+仅用于测试和调试，生产环境使用GitOps。
+
+**步骤1-4: 创建配置文件**（同上）
+
+**步骤5: 测试部署**
 
 ```bash
 # 模拟部署
@@ -170,19 +203,19 @@ EOF
 ./scripts/gitops/deploy_service.sh <service>
 ```
 
-### 步骤6: 启动服务
+**步骤6: 启动服务**
 
 ```bash
 sudo systemctl start <service>
 sudo systemctl status <service>
 ```
 
-### 步骤7: 提交到Git
+**步骤7: 提交到Git**（可选）
 
 ```bash
 git add <service>/
 git commit -m "添加<service>服务"
-git push origin main  # 触发GitOps自动部署
+git push origin main
 ```
 
 ## 配置验证清单
@@ -191,7 +224,7 @@ git push origin main  # 触发GitOps自动部署
 
 ### 硬约束检查（必须）
 - [ ] 路由域名使用 `*.guan810.uno` 格式
-- [ ] 所有路由启用TLS（`tls.certResolver: letsencrypt`）
+- [ ] 所有路由启用TLS（`tls.certResolver: true`）
 - [ ] ZFS数据集使用标准父数据集
 - [ ] 没有直接暴露HTTP/HTTPS端口
 
@@ -199,6 +232,7 @@ git push origin main  # 触发GitOps自动部署
 - [ ] Quadlet文件语法正确
 - [ ] 网络设置为 `nas.network`
 - [ ] 卷路径使用 `:Z` 标志
+- [ ] **如果使用ZFS卷** - Quadlet中添加了 `Wants=nas-volumes@<service>.service`
 - [ ] ZFS父数据集已存在
 - [ ] UID/GID正确设置
 

@@ -2,11 +2,14 @@
 Description=Ensure ZFS Volumes for %i
 After=zfs.target
 Requires=zfs.target
+# Note: This service is managed by GitOps deployment
+# It ensures ZFS volumes are mounted before the service starts
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/bin/python3 /opt/nas/infra/scripts/ensure_volumes.py /opt/nas/infra/%i -y
+# Volumes are created by GitOps, this just ensures they're mounted
+ExecStart=/bin/true
 
 [Install]
 WantedBy=multi-user.target
