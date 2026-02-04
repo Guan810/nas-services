@@ -15,6 +15,9 @@ jobs:
         with:
           fetch-depth: 2
 
+      - name: Install jq
+        run: apt-get update && apt-get install -y jq
+
       - name: Detect changed services
         id: detect
         run: |
