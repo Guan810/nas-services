@@ -15,7 +15,7 @@ ContainerName=gitea-runner
 # Connect to Gitea
 # Since we share the pod, we can use localhost
 Environment=GITEA_INSTANCE_URL=http://localhost:3000
-Environment=GITEA_RUNNER_REGISTRATION_TOKEN=zxHoKyW8OvNiCTlOGBVj8Tr4GsdwSpHQc9eKoAqq
+Environment=GITEA_RUNNER_REGISTRATION_TOKEN=xo10IbPDAhmstTZWkJY7f6U8A4lPuDb310y5tAWw
 Environment=GITEA_RUNNER_NAME=nas-runner
 # Default labels (can be adjusted as needed)
 Environment=GITEA_RUNNER_LABELS=ubuntu-latest:docker://node:16-bullseye,ubuntu-22.04:docker://node:16-bullseye,ubuntu-20.04:docker://node:16-bullseye,ubuntu-18.04:docker://node:16-buster

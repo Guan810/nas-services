@@ -220,6 +220,7 @@ http:
 
 ## 文档
 
+- **[GitOps配置指南](docs/gitops-setup.md)** - 如何配置GitOps自动化部署
 - [GitOps部署指南](docs/gitops.md) - 完整的GitOps文档
 - [路由配置](docs/routes.md) - Traefik路由配置说明
 - [卷配置](docs/volumes.md) - ZFS卷配置说明
