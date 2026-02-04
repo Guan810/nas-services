@@ -16,12 +16,55 @@ systemctl status gitea
 
 ### 2. Gitea Runner已安装并运行
 
+**Runner应该安装在宿主机上，而不是容器中。**
+
 ```bash
 # 检查Runner状态
 systemctl status gitea-runner
 
 # 查看Runner日志
 journalctl -u gitea-runner -f
+```
+
+**安装Runner（如果还没有）**:
+
+```bash
+# 下载act_runner
+wget https://dl.gitea.com/act_runner/latest/act_runner-linux-amd64 -O /usr/local/bin/act_runner
+chmod +x /usr/local/bin/act_runner
+
+# 注册Runner
+act_runner register \
+  --instance https://gitea.guan810.uno \
+  --token <从Gitea获取的注册令牌> \
+  --name nas-runner \
+  --labels ubuntu-latest:docker://node:16-bullseye
+
+# 创建systemd服务
+cat > /etc/systemd/system/gitea-runner.service << 'EOF'
+[Unit]
+Description=Gitea Actions Runner
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/lib/gitea-runner
+ExecStart=/usr/local/bin/act_runner daemon
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# 创建工作目录
+mkdir -p /var/lib/gitea-runner
+
+# 启动服务
+systemctl daemon-reload
+systemctl enable gitea-runner
+systemctl start gitea-runner
 ```
 
 ### 3. Runner配置了sudo权限
@@ -79,6 +122,8 @@ sudo gitea-runner register \
 
 ### 步骤3: 配置Runner的sudo权限
 
+**注意：Runner运行在宿主机上，需要配置sudo权限。**
+
 编辑sudoers文件:
 
 ```bash
@@ -89,19 +134,15 @@ sudo visudo -f /etc/sudoers.d/gitea-runner
 
 ```
 # Gitea Runner需要sudo权限执行部署脚本
-gitea-runner ALL=(ALL) NOPASSWD: /usr/bin/python3 /opt/nas/infra/scripts/gitops/deploy_service.py
-gitea-runner ALL=(ALL) NOPASSWD: /usr/bin/systemctl daemon-reload
-gitea-runner ALL=(ALL) NOPASSWD: /usr/bin/zfs
-gitea-runner ALL=(ALL) NOPASSWD: /usr/bin/cp
-gitea-runner ALL=(ALL) NOPASSWD: /usr/bin/chown
-gitea-runner ALL=(ALL) NOPASSWD: /usr/bin/chmod
+root ALL=(ALL) NOPASSWD: /usr/bin/python3 /opt/nas/infra/scripts/gitops/deploy_service.py
+root ALL=(ALL) NOPASSWD: /usr/bin/systemctl daemon-reload
+root ALL=(ALL) NOPASSWD: /usr/bin/zfs
+root ALL=(ALL) NOPASSWD: /usr/bin/cp
+root ALL=(ALL) NOPASSWD: /usr/bin/chown
+root ALL=(ALL) NOPASSWD: /usr/bin/chmod
 ```
 
-或者更宽松的配置（仅用于测试）:
-
-```
-gitea-runner ALL=(ALL) NOPASSWD: ALL
-```
+**注意**：由于Runner以root身份运行，实际上已经有所有权限。上述配置主要用于明确记录需要的权限。
 
 ### 步骤4: 验证工作流文件
 
