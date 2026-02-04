@@ -13,15 +13,7 @@ Image=docker.io/gitea/act_runner:latest
 Pod=gitea.pod
 ContainerName=gitea-runner
 
-# Connect to Gitea
-# Since we share the pod, we can use localhost
-Environment=GITEA_INSTANCE_URL=http://localhost:3000
-Environment=GITEA_RUNNER_REGISTRATION_TOKEN=xo10IbPDAhmstTZWkJY7f6U8A4lPuDb310y5tAWw
-Environment=GITEA_RUNNER_NAME=nas-runner
-# Default labels (can be adjusted as needed)
-Environment=GITEA_RUNNER_LABELS=ubuntu-latest:docker://node:16-bullseye,ubuntu-22.04:docker://node:16-bullseye,ubuntu-20.04:docker://node:16-bullseye,ubuntu-18.04:docker://node:16-buster
-
-# Persistent volume
+# Persistent volume (contains .runner config file)
 Volume=/var/lib/containers/services/gitea/runner:/data:Z
 
 # Podman socket for running containers
@@ -31,6 +23,14 @@ Volume=/run/podman/podman.sock:/var/run/docker.sock
 # Required for DinD (Docker-in-Docker / Podman-in-Podman)
 AddDevice=/dev/fuse
 SecurityLabelDisable=true
+
+# Note: Runner uses config file at /data/.runner
+# Register the runner first using:
+# podman run --rm -it -v /var/lib/containers/services/gitea/runner:/data \
+#   gitea/act_runner:latest register \
+#   --instance http://gitea.guan810.uno \
+#   --token <registration-token> \
+#   --name nas-runner
 
 [Service]
 Restart=always
