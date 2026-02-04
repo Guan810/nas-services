@@ -15,7 +15,11 @@ from enum import Enum
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import tomllib
+# Python 3.11+ 使用内置的 tomllib，旧版本使用 tomli
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
 
 
 class DeploymentPhase(Enum):

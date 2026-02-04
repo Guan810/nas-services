@@ -58,6 +58,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y python3-pip
+          pip3 install tomli
+
       - name: Deploy ${{ matrix.service }}
         run: |
           echo "Deploying service: ${{ matrix.service }}"
