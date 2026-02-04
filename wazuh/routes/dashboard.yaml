@@ -1,0 +1,16 @@
+http:
+  routers:
+    wazuh-dashboard:
+      rule: "Host(`wazuh.guan810.uno`)"
+      service: wazuh-dashboard
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    wazuh-dashboard:
+      loadBalancer:
+        servers:
+          - url: "https://wazuh:5601"
+        passHostHeader: true

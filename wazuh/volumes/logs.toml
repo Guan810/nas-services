@@ -1,0 +1,15 @@
+[meta]
+dataset = "data_pool/containers/logs/wazuh/logs"
+enabled = true
+
+[zfs]
+quota = "50G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/services/wazuh/logs"
+
+[mount]
+host_path = "/var/lib/containers/services/wazuh/logs"
+uid = "1000"
+gid = "1000"
+mode = "750"

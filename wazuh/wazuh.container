@@ -1,0 +1,25 @@
+[Unit]
+Description=Wazuh Security Platform
+After=network-online.target
+Wants=nas-volumes@wazuh.service
+After=nas-volumes@wazuh.service
+
+[Container]
+Image=docker.io/wazuh/wazuh-odfe:4.7.2
+Network=nas.network
+Volume=/var/lib/containers/services/wazuh/data:/var/ossec/data:Z
+Volume=/var/lib/containers/services/wazuh/logs:/var/ossec/logs:Z
+# Wazuh ports: 1514 (Agent), 1515 (Enrollment), 55000 (API), 9200 (Indexer), 5601 (Dashboard)
+# We expose API and Dashboard via Traefik. Agent ports need TCP routing or host port mapping if outside NAS network.
+# For now, let's expose Agent ports on host for external agents.
+PublishPort=1514:1514/tcp
+PublishPort=1515:1515/tcp
+Environment=INDEXER_URL=https://wazuh.guan810.uno:9200
+Environment=INDEXER_USERNAME=admin
+Environment=INDEXER_PASSWORD=SecretPassword123!
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
