@@ -10,5 +10,12 @@ if [[ ! -f "$PY_SCRIPT" ]]; then
     exit 1
 fi
 
-# 以root权限执行Python脚本
-exec sudo python3 "$PY_SCRIPT" "$@"
+# 检查是否需要sudo
+# 如果已经是root或在容器中运行，不使用sudo
+if [[ $EUID -eq 0 ]] || [[ -f /.dockerenv ]] || [[ -n "${GITHUB_ACTIONS:-}" ]]; then
+    # 直接执行（已经是root或在容器中）
+    exec python3 "$PY_SCRIPT" "$@"
+else
+    # 需要sudo权限
+    exec sudo python3 "$PY_SCRIPT" "$@"
+fi
