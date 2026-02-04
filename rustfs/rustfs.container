@@ -1,0 +1,31 @@
+[Unit]
+Requires=nas-volumes@rustfs.service
+After=nas-volumes@rustfs.service
+Description=RustFS
+
+RequiresMountsFor=/var/lib/containers/rustfs/data
+RequiresMountsFor=/var/lib/containers/rustfs/logs
+
+[Container]
+Image=docker.io/rustfs/rustfs:latest
+ContainerName=rustfs
+User=10001
+Group=10001
+
+Exec=--address :9000 \
+  --console-enable \
+  --server-domains rustfs.guan810.uno \
+  --access-key guan810 \
+  --secret-key yh2RA01YNqr0VtEZ2axu \
+  /data
+
+Volume=/var/lib/containers/rustfs/data:/data:Z
+Volume=/var/lib/containers/rustfs/logs:/logs:Z
+
+Network=nas.network
+
+[Service]
+Restart=on-failure
+RestartSec=30s
+StartLimitIntervalSec=12h
+StartLimitBurst=10

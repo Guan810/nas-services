@@ -1,0 +1,82 @@
+storage:
+  type: sqlite
+  path: /data/data.db
+
+alerting:
+  telegram:
+    token: "8256077136:AAHhC9H1FDR3pscb1U2E9OGbdIuqmPDaQDk"
+    id: "8382574870"
+    default-alert:
+      enabled: true
+      failure-threshold: 3
+      success-threshold: 2
+      send-on-resolved: true
+      description: "[NAS-Infrastructure] Status Alert"
+
+endpoints:
+  # --- Infrastructure ---
+  - name: "Core Router (OpenWrt)"
+    group: "Infrastructure"
+    url: "https://nas.guan810.uno"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: "AdGuard Home"
+    group: "Infrastructure"
+    url: "https://agh.guan810.uno"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: "PiKVM"
+    group: "Infrastructure"
+    url: "https://pikvm.guan810.uno"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+
+  # --- External / VPS ---
+  # - name: "Aliyun FRPS (SSH Forward)"
+  #   group: "External"
+  #   url: "tcp://aliyun.guan810.uno:11022"
+  #   interval: 60s
+  #   conditions:
+  #     - "[CONNECTED] == true"
+
+  # --- Services ---
+  - name: "Gitea"
+    group: "Services"
+    url: "http://192.168.10.112:3000"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: "SilverBullet"
+    group: "Services"
+    url: "http://192.168.10.112:3000"
+    interval: 30s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: "CPA (AI Agent)"
+    group: "Services"
+    url: "https://cpa.guan810.uno/v1/models"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+
+  # --- Security ---
+  - name: "Vaultwarden"
+    group: "Security"
+    url: "https://pw.guan810.uno"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: "Stalwart Mail"
+    group: "Services"
+    url: "https://mail.guan810.uno"
+    interval: 60s
+    conditions:
+      - "[STATUS] == 200"

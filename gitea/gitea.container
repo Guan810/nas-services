@@ -1,4 +1,6 @@
 [Unit]
+Requires=nas-volumes@gitea.service
+After=nas-volumes@gitea.service
 Description=Gitea Git service
 After=network-online.target gitea-db.service
 Wants=network-online.target
@@ -36,9 +38,9 @@ Environment=GITEA__lfs__START_SERVER=true
 
 Environment=TZ=Asia/Shanghai
 
-Volume=/var/lib/containers/services/gitea/config:/data:U
-Volume=/var/lib/containers/services/gitea/repos:/data/git:U
-Volume=/var/lib/containers/services/gitea/lfs:/data/lfs:U
+Volume=/var/lib/containers/services/gitea/config:/data:Z
+Volume=/var/lib/containers/services/gitea/repos:/data/git:Z
+Volume=/var/lib/containers/services/gitea/lfs:/data/lfs:Z
 Volume=/etc/timezone:/etc/timezone:ro
 Volume=/etc/localtime:/etc/localtime:ro
 

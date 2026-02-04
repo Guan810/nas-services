@@ -1,0 +1,25 @@
+[Unit]
+Description=Stalwart Mail Server
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+ContainerName=stalwart
+Image=docker.io/stalwartlabs/stalwart:latest
+Volume=/data_pool/containers/stalwart-data:/opt/stalwart-mail:Z
+# Mail Ports (Exposed to Host)
+PublishPort=25:25
+PublishPort=587:587
+PublishPort=465:465
+PublishPort=993:993
+PublishPort=4190:4190
+# Web UI (Internal Only - Traefik routes to this)
+# No PublishPort for 8080, we use the network
+Network=nas.network
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

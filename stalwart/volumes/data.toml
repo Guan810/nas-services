@@ -1,0 +1,14 @@
+[meta]
+dataset = "data_pool/containers/stalwart-data"
+enabled = true
+
+[zfs]
+quota = "50G"
+compression = "lz4"
+atime = "off"
+
+[mount]
+host_path = "/data_pool/containers/stalwart-data"
+uid = "1000"
+gid = "1000"
+mode = "755"

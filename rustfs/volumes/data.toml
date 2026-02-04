@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/default/rustfs-data"
+description = "RustFS data storage"
+enabled = true
+
+[zfs]
+quota = "50G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/rustfs/data"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/rustfs/data"
+container_path = "/data"
+uid = 10001
+gid = 10001
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7

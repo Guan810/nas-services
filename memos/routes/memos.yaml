@@ -1,0 +1,15 @@
+http:
+    routers:
+        memos:
+            rule: "Host(`memos.guan810.uno`)"
+            entryPoints:
+                - web
+                - websecure
+            service: memos
+            tls: true
+
+    services:
+        memos:
+            loadBalancer:
+                servers:
+                    - url: "http://memos-app:5230"

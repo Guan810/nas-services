@@ -1,0 +1,17 @@
+[meta]
+dataset = "data_pool/containers/default/gatus"
+description = "Gatus monitoring data"
+enabled = true
+
+[zfs]
+quota = "10G"
+compression = "zstd"
+mountpoint = "/var/lib/containers/services/gatus/data"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/gatus/data"
+container_path = "/data"
+uid = 0
+gid = 0
+mode = "0755"

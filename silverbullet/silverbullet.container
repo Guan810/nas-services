@@ -1,0 +1,14 @@
+[Unit]
+Description=SilverBullet Service
+
+[Container]
+ContainerName=silverbullet
+Image=docker.io/zefhemel/silverbullet:latest
+Network=nas.network
+Volume=silverbullet-space:/space:Z
+Environment=PUID=1000 PGID=1000
+PublishPort=3000:3000
+
+[Install]
+# Start by default on boot
+WantedBy=multi-user.target default.target

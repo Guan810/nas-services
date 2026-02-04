@@ -1,0 +1,35 @@
+[Unit]
+Requires=nas-volumes@gitea.service
+After=nas-volumes@gitea.service
+Description=Gitea Actions Runner
+After=network-online.target gitea.service
+Wants=network-online.target
+
+RequiresMountsFor=/var/lib/containers/services/gitea/runner
+
+[Container]
+Image=docker.io/gitea/act_runner:latest
+Pod=gitea.pod
+ContainerName=gitea-runner
+
+# Connect to Gitea
+# Since we share the pod, we can use localhost
+Environment=GITEA_INSTANCE_URL=http://localhost:3000
+Environment=GITEA_RUNNER_REGISTRATION_TOKEN=zxHoKyW8OvNiCTlOGBVj8Tr4GsdwSpHQc9eKoAqq
+Environment=GITEA_RUNNER_NAME=nas-runner
+# Default labels (can be adjusted as needed)
+Environment=GITEA_RUNNER_LABELS=ubuntu-latest:docker://node:16-bullseye,ubuntu-22.04:docker://node:16-bullseye,ubuntu-20.04:docker://node:16-bullseye,ubuntu-18.04:docker://node:16-buster
+
+# Persistent volume
+Volume=/var/lib/containers/services/gitea/runner:/data:Z
+# Docker socket for dind (using podman socket)
+Volume=/run/podman/podman.sock:/var/run/docker.sock:Z
+
+[Service]
+Restart=always
+RestartSec=10s
+StartLimitIntervalSec=5min
+StartLimitBurst=10
+
+[Install]
+WantedBy=default.target

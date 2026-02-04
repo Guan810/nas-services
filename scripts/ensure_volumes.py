@@ -90,6 +90,7 @@ def compute_changes(configs):
 
 def display_changes(changes):
     if not changes:
+        print("\nNo changes should be applied.")
         return
     print("\n=== Property Changes ===")
     for c in changes:
@@ -154,6 +155,19 @@ def apply_mounts(unmounted):
             print(f"Successfully mounted {dataset}")
         else:
             print(f"Warning: Failed to mount {dataset}: {result.stderr.strip()}")
+
+        # Set permissions
+        mount = u.get("mount", {})
+        if mount.get("host_path"):
+            path = mount["host_path"]
+            if mount.get("uid") and mount.get("gid"):
+                print(f"Setting ownership {mount['uid']}:{mount['gid']} on {path}")
+                run(
+                    ["chown", "-R", f"{mount['uid']}:{mount['gid']}", path], check=False
+                )
+            if mount.get("mode"):
+                print(f"Setting permissions {mount['mode']} on {path}")
+                run(["chmod", mount["mode"], path], check=False)
 
 
 def main():

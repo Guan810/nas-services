@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/default/openlist"
+description = "Openlist application data"
+enabled = true
+
+[zfs]
+quota = "5G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/openlist"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/openlist"
+container_path = "/opt/openlist/data"
+uid = 0
+gid = 0
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7

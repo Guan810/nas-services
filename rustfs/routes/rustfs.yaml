@@ -1,0 +1,38 @@
+http:
+    routers:
+        rustfs-s3:
+            rule: "Host(`rustfs.guan810.uno`) && PathPrefix(`/s3`)"
+            entryPoints:
+                - web
+                - websecure
+            service: rustfs-s3
+            middlewares:
+                - rustfs-s3-stripprefix
+            tls: true
+            priority: 100
+
+        rustfs-console:
+            rule: "Host(`rustfs.guan810.uno`)"
+            entryPoints:
+                - web
+                - websecure
+            service: rustfs-console
+            tls: true
+            priority: 50
+
+    middlewares:
+        rustfs-s3-stripprefix:
+            stripPrefix:
+                prefixes:
+                    - "/s3"
+
+    services:
+        rustfs-console:
+            loadBalancer:
+                servers:
+                    - url: "http://rustfs:9001"
+
+        rustfs-s3:
+            loadBalancer:
+                servers:
+                    - url: "http://rustfs:9000"

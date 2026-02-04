@@ -1,0 +1,18 @@
+[meta]
+dataset = "data_pool/containers/default/silverbullet"
+description = "SilverBullet notes storage"
+enabled = true
+
+[zfs]
+quota = "50G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/services/silverbullet/data"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/services/silverbullet/data"
+container_path = "/space"
+uid = 1000
+gid = 1000
+mode = "0755"

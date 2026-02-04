@@ -1,0 +1,14 @@
+http:
+  routers:
+    stalwart:
+      rule: "Host(`mail.guan810.uno`)"
+      service: stalwart
+      entryPoints:
+        - websecure
+      tls: true
+
+  services:
+    stalwart:
+      loadBalancer:
+        servers:
+          - url: "http://stalwart:8080"

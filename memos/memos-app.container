@@ -1,0 +1,18 @@
+[Unit]
+Requires=nas-volumes@memos.service
+After=nas-volumes@memos.service
+Description=Memos App
+PartOf=memos.service
+After=memos-postgres.service
+
+[Container]
+Image=docker.io/neosmemo/memos:stable
+ContainerName=memos-app
+Pod=memos.pod
+
+Secret=memos-db-password,type=env,target=MEMOS_DB_PASSWORD
+Environment=MEMOS_DRIVER=postgres
+Environment=MEMOS_DSN=postgresql://memos:${MEMOS_DB_PASSWORD}@localhost:5432/memos?sslmode=disable
+
+[Service]
+Restart=on-failure

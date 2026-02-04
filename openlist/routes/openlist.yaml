@@ -1,0 +1,15 @@
+http:
+    routers:
+        openlist:
+            rule: "Host(`openlist.guan810.uno`)"
+            entryPoints:
+                - web
+                - websecure
+            service: openlist
+            tls: true
+
+    services:
+        openlist:
+            loadBalancer:
+                servers:
+                    - url: "http://openlist:5244"

@@ -1,0 +1,19 @@
+[Unit]
+Requires=nas-volumes@memos.service
+After=nas-volumes@memos.service
+Description=Memos Postgres
+PartOf=memos.service
+
+[Container]
+Image=docker.io/library/postgres:15
+ContainerName=memos-postgres
+Pod=memos.pod
+
+Secret=memos-db-password,type=env,target=POSTGRES_PASSWORD
+Environment=POSTGRES_DB=memos
+Environment=POSTGRES_USER=memos
+
+Volume=/var/lib/containers/memos/database:/var/lib/postgresql/data:Z
+
+[Service]
+Restart=on-failure

@@ -1,0 +1,13 @@
+[Unit]
+Description=Memos Pod
+RequiresMountsFor=/var/lib/containers/memos/postgres
+
+[Pod]
+PodName=memos
+Network=nas.network
+
+[Service]
+Restart=on-failure
+RestartSec=30s
+StartLimitIntervalSec=12h
+StartLimitBurst=10

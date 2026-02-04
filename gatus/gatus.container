@@ -1,0 +1,13 @@
+[Unit]
+Description=Gatus Status Monitor
+
+[Container]
+ContainerName=gatus
+Image=docker.io/twinproduction/gatus:latest
+Network=nas.network
+Environment=GATUS_CONFIG_PATH=/config/config.yaml
+Volume=/opt/nas/infra/gatus/config/config.yaml:/config/config.yaml:ro,Z
+Volume=gatus-data:/data:Z
+
+[Install]
+WantedBy=multi-user.target default.target

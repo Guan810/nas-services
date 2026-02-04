@@ -1,0 +1,12 @@
+[Unit]
+Description=Ensure ZFS Volumes for %i
+After=zfs.target
+Requires=zfs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /opt/nas/infra/scripts/ensure_volumes.py /opt/nas/infra/%i -y
+
+[Install]
+WantedBy=multi-user.target

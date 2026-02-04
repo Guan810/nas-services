@@ -1,4 +1,6 @@
 [Unit]
+Requires=nas-volumes@gitea.service
+After=nas-volumes@gitea.service
 Description=PostgreSQL database for Gitea
 After=network-online.target
 Wants=network-online.target
@@ -15,7 +17,7 @@ Environment=POSTGRES_PASSWORD_FILE=/run/secrets/postgres-password
 Environment=POSTGRES_USER=gitea
 Environment=POSTGRES_DB=gitea
 
-Volume=/var/lib/containers/services/gitea/db:/var/lib/postgresql/data:U
+Volume=/var/lib/containers/services/gitea/db:/var/lib/postgresql/data:Z
 
 # SecurityLabelDisable=true
 

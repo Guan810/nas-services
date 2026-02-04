@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/databases/memos"
+description = "Memos PostgreSQL database"
+enabled = true
+
+[zfs]
+quota = "10G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/memos/database"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/memos/database"
+container_path = "/var/lib/postgresql/data"
+uid = 999
+gid = 999
+mode = "0700"
+
+[snapshot]
+policy = "daily"
+keep = 14

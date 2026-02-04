@@ -15,8 +15,8 @@
 
 - Each service in its own folder
 - Standard files: `<service>.container`, `<service>.pod` (if multi-container)
-- Routes in `routes/` subfolder (Traefik YAML configs)
-- Volumes in `volumes/` subfolder (ZFS dataset TOML configs)
+- Routes in `routes/` subfolder (Traefik YAML configs) - see [routes.md](docs/routes.md)
+- Volumes in `volumes/` subfolder (ZFS dataset TOML configs) - see [volumes.md](docs/volumes.md)
 
 ## Network Architecture
 
@@ -44,13 +44,27 @@
 - Configuration as code - all settings in version control
 - No manual container management - Quadlet handles lifecycle
 
-## Deployment Scripts
+## Deployment
 
-### `scripts/ensure_routes.sh`
-Syncs Traefik route configurations from service `routes/` folder to Traefik's dynamic config directory (`/var/lib/containers/services/traefik/config/dynamic`). Shows diffs and prompts for confirmation before overwriting. Use `-y` flag to skip confirmation.
+### GitOps (推荐)
 
-### `scripts/ensure_volumes.sh` / `scripts/ensure_volumes.py`
-Creates and configures ZFS datasets based on TOML definitions in service `volumes/` folder. Compares desired state with current ZFS properties, displays changes, and applies them after confirmation. Handles dataset creation, property updates, mounting, and permissions. Use `-y` flag to skip confirmation.
+推送代码到main分支自动触发部署。详见 [README.md](README.md) 和 [docs/gitops.md](docs/gitops.md)。
 
-### `scripts/deploy_service.sh`
-Deploys Podman Quadlet unit files (`.container` and `.pod`) from service folder to systemd directory (`/etc/containers/systemd`). Shows diffs, copies files, and runs `systemctl daemon-reload`. Use `-y` flag to skip confirmation.
+### 手动部署
+
+```bash
+# 部署服务
+./scripts/gitops/deploy_service.sh <service>
+
+# 模拟运行
+./scripts/gitops/deploy_service.sh --dry-run <service>
+
+# 详细输出
+./scripts/gitops/deploy_service.sh -v <service>
+```
+
+### 旧脚本（已弃用）
+
+以下脚本已被GitOps脚本替代，保留仅用于兼容性：
+- `scripts/ensure_routes.sh` - 路由配置同步
+- `scripts/ensure_volumes.sh` / `scripts/ensure_volumes.py` - ZFS卷管理

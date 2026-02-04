@@ -8,14 +8,17 @@ RequiresMountsFor=/var/lib/containers/services/traefik/config
 [Container]
 Image=docker.io/library/traefik:latest
 ContainerName=traefik
-User=1000
+# Run as root to handle permissions easily
+# User=1000 
 
 Network=nas.network
 
 PublishPort=80:80
 PublishPort=443:443
 
-Volume=/var/lib/containers/services/traefik/config:/etc/traefik:ro,U,Z
+# Remove 'U' option, keep 'Z' for SELinux. Removed 'ro' if acme.json is here.
+# Assuming config dir is managed by host scripts mainly.
+Volume=/var/lib/containers/services/traefik/config:/etc/traefik:Z
 
 Secret=traefik-cert-fullchain,target=/certs/fullchain.pem,mode=0444
 Secret=traefik-cert-privkey,target=/certs/privkey.pem,mode=0444

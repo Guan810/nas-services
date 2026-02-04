@@ -1,0 +1,15 @@
+http:
+  routers:
+    gatus:
+      rule: Host(`status.guan810.uno`)
+      entryPoints:
+        - web
+        - websecure
+      service: gatus
+      tls: true
+
+  services:
+    gatus:
+      loadBalancer:
+        servers:
+          - url: "http://gatus:8080"

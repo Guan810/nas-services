@@ -1,0 +1,22 @@
+[meta]
+dataset = "data_pool/containers/logs/rustfs"
+description = "RustFS logs storage"
+enabled = true
+
+[zfs]
+quota = "5G"
+compression = "zstd"
+atime = "off"
+mountpoint = "/var/lib/containers/rustfs/logs"
+canmount = "noauto"
+
+[mount]
+host_path = "/var/lib/containers/rustfs/logs"
+container_path = "/logs"
+uid = 10001
+gid = 10001
+mode = "0755"
+
+[snapshot]
+policy = "daily"
+keep = 7

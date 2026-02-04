@@ -1,0 +1,15 @@
+http:
+  routers:
+    silverbullet:
+      rule: Host(`silverbullet.guan810.uno`)
+      entryPoints:
+        - web
+        - websecure
+      service: silverbullet
+      tls: true
+
+  services:
+    silverbullet:
+      loadBalancer:
+        servers:
+          - url: "http://silverbullet:3000"
