@@ -1,0 +1,56 @@
+name: Deploy Services
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.detect.outputs.services }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect changed services
+        id: detect
+        run: |
+          # 获取变更的文件
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED_FILES=$(git diff --name-only ${{ github.event.before }} ${{ github.sha }})
+          else
+            CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD)
+          fi
+
+          echo "Changed files:"
+          echo "$CHANGED_FILES"
+
+          # 提取服务目录，排除 gitea、traefik、base
+          SERVICES=$(echo "$CHANGED_FILES" | \
+            grep -E '^[^/]+/(.*\.(container|pod|yaml|yml|toml)|routes/|volumes/)' | \
+            cut -d'/' -f1 | \
+            grep -v -E '^(gitea|traefik|base|scripts|docs|\.git)$' | \
+            sort -u | \
+            jq -R -s -c 'split("\n") | map(select(length > 0))')
+
+          echo "Detected services: $SERVICES"
+          echo "services=$SERVICES" >> $GITHUB_OUTPUT
+
+  deploy:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.services != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: ${{ fromJson(needs.detect-changes.outputs.services) }}
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy ${{ matrix.service }}
+        run: |
+          echo "Deploying service: ${{ matrix.service }}"
+          ./scripts/gitops/deploy_service.sh "${{ matrix.service }}"
